@@ -4,6 +4,7 @@ import Navbar from '../../components/layout/Navbar'
 import { ATTENDANCE_STATUS, CSE_D_STUDENTS } from '../../data/students'
 import { downloadAttendanceImage } from '../../utils/exportReportImage'
 import { downloadAttendancePdf } from '../../utils/exportReportPdf'
+import { copyAttendanceDetails } from '../../utils/exportReportText'
 import AttendanceSheet from './components/AttendanceSheet'
 import AttendanceSkyBanner from './components/AttendanceSkyBanner'
 import FloatingAttendanceCounter from './components/FloatingAttendanceCounter'
@@ -37,8 +38,10 @@ function AttendancePage({ onBack, onHome }) {
   const [savedSummary, setSavedSummary] = useState(null)
   const [exportMessage, setExportMessage] = useState('')
   const [isExportingImage, setIsExportingImage] = useState(false)
+  const [isCopied, setIsCopied] = useState(false)
   const [showFloatingCounter, setShowFloatingCounter] = useState(false)
   const countsRef = useRef(null)
+  const copyTimerRef = useRef(null)
 
   useEffect(() => {
     const target = countsRef.current
@@ -55,6 +58,14 @@ function AttendancePage({ onBack, onHome }) {
 
     observer.observe(target)
     return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current)
+      }
+    }
   }, [])
 
   const filteredStudents = useMemo(() => {
@@ -81,9 +92,14 @@ function AttendancePage({ onBack, onHome }) {
     return { present, absent, onDuty }
   }, [records])
 
-  function handleSelectStatus(studentId, status) {
+  function resetFeedback() {
     setSavedSummary(null)
     setExportMessage('')
+    setIsCopied(false)
+  }
+
+  function handleSelectStatus(studentId, status) {
+    resetFeedback()
     setRecords((prev) => ({
       ...prev,
       [studentId]: status,
@@ -91,14 +107,12 @@ function AttendancePage({ onBack, onHome }) {
   }
 
   function handleMarkAllPresent() {
-    setSavedSummary(null)
-    setExportMessage('')
+    resetFeedback()
     setRecords(createInitialRecords(ATTENDANCE_STATUS.PRESENT))
   }
 
   function handleReset() {
-    setSavedSummary(null)
-    setExportMessage('')
+    resetFeedback()
     setRecords(createInitialRecords(''))
   }
 
@@ -140,6 +154,22 @@ function AttendancePage({ onBack, onHome }) {
     setExportMessage(`Downloaded PDF "${filename}".`)
   }
 
+  async function handleCopyText() {
+    try {
+      await copyAttendanceDetails(CSE_D_STUDENTS, records, date, time)
+      setIsCopied(true)
+      setExportMessage('Copied attendance details text to clipboard.')
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current)
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setIsCopied(false)
+      }, 2000)
+    } catch {
+      setExportMessage('Unable to copy text to clipboard.')
+    }
+  }
+
   function handleScrollTop() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -156,13 +186,11 @@ function AttendancePage({ onBack, onHome }) {
             time={time}
             searchQuery={searchQuery}
             onDateChange={(value) => {
-              setSavedSummary(null)
-              setExportMessage('')
+              resetFeedback()
               setDate(value)
             }}
             onTimeChange={(value) => {
-              setSavedSummary(null)
-              setExportMessage('')
+              resetFeedback()
               setTime(value)
             }}
             onSearchChange={setSearchQuery}
@@ -179,7 +207,9 @@ function AttendancePage({ onBack, onHome }) {
             onSave={handleSave}
             onDownloadImage={handleDownloadImage}
             onDownloadPdf={handleDownloadPdf}
+            onCopyText={handleCopyText}
             isExportingImage={isExportingImage}
+            isCopied={isCopied}
             savedSummary={savedSummary}
             exportMessage={exportMessage}
           />
