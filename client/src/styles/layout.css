@@ -28,6 +28,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow-x: clip;
     padding-block: 2rem;
     background: radial-gradient(
       circle at 50% 0%,
