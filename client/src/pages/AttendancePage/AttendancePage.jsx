@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import Footer from '../../components/layout/Footer'
 import Navbar from '../../components/layout/Navbar'
 import { ATTENDANCE_STATUS, CSE_D_STUDENTS } from '../../data/students'
+import { downloadAttendanceImage } from '../../utils/exportReportImage'
+import { downloadAttendancePdf } from '../../utils/exportReportPdf'
 import AttendanceSheet from './components/AttendanceSheet'
 import AttendanceSkyBanner from './components/AttendanceSkyBanner'
 import FloatingAttendanceCounter from './components/FloatingAttendanceCounter'
@@ -33,6 +35,8 @@ function AttendancePage({ onBack, onHome }) {
   const [searchQuery, setSearchQuery] = useState('')
   const [records, setRecords] = useState(() => createInitialRecords(''))
   const [savedSummary, setSavedSummary] = useState(null)
+  const [exportMessage, setExportMessage] = useState('')
+  const [isExportingImage, setIsExportingImage] = useState(false)
   const [showFloatingCounter, setShowFloatingCounter] = useState(false)
   const countsRef = useRef(null)
 
@@ -79,6 +83,7 @@ function AttendancePage({ onBack, onHome }) {
 
   function handleSelectStatus(studentId, status) {
     setSavedSummary(null)
+    setExportMessage('')
     setRecords((prev) => ({
       ...prev,
       [studentId]: status,
@@ -87,11 +92,13 @@ function AttendancePage({ onBack, onHome }) {
 
   function handleMarkAllPresent() {
     setSavedSummary(null)
+    setExportMessage('')
     setRecords(createInitialRecords(ATTENDANCE_STATUS.PRESENT))
   }
 
   function handleReset() {
     setSavedSummary(null)
+    setExportMessage('')
     setRecords(createInitialRecords(''))
   }
 
@@ -101,6 +108,36 @@ function AttendancePage({ onBack, onHome }) {
       time,
       ...counts,
     })
+  }
+
+  async function handleDownloadImage() {
+    setIsExportingImage(true)
+    setExportMessage('')
+    try {
+      const { filename, absentCount } = await downloadAttendanceImage(
+        CSE_D_STUDENTS,
+        records,
+        date,
+        time,
+      )
+      setExportMessage(
+        `Downloaded image "${filename}" (${absentCount} absent listed).`,
+      )
+    } catch {
+      setExportMessage('Unable to generate image report. Please try again.')
+    } finally {
+      setIsExportingImage(false)
+    }
+  }
+
+  function handleDownloadPdf() {
+    const { filename } = downloadAttendancePdf(
+      CSE_D_STUDENTS,
+      records,
+      date,
+      time,
+    )
+    setExportMessage(`Downloaded PDF "${filename}".`)
   }
 
   function handleScrollTop() {
@@ -120,10 +157,12 @@ function AttendancePage({ onBack, onHome }) {
             searchQuery={searchQuery}
             onDateChange={(value) => {
               setSavedSummary(null)
+              setExportMessage('')
               setDate(value)
             }}
             onTimeChange={(value) => {
               setSavedSummary(null)
+              setExportMessage('')
               setTime(value)
             }}
             onSearchChange={setSearchQuery}
@@ -138,7 +177,11 @@ function AttendancePage({ onBack, onHome }) {
             onSelectStatus={handleSelectStatus}
             onReset={handleReset}
             onSave={handleSave}
+            onDownloadImage={handleDownloadImage}
+            onDownloadPdf={handleDownloadPdf}
+            isExportingImage={isExportingImage}
             savedSummary={savedSummary}
+            exportMessage={exportMessage}
           />
         </div>
       </main>
