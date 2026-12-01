@@ -2,8 +2,8 @@ import { useMemo, useState } from 'react'
 import Footer from '../../components/layout/Footer'
 import Navbar from '../../components/layout/Navbar'
 import { ATTENDANCE_STATUS, CSE_D_STUDENTS } from '../../data/students'
-import AttendanceMetaBar from './components/AttendanceMetaBar'
 import AttendanceSheet from './components/AttendanceSheet'
+import AttendanceSkyBanner from './components/AttendanceSkyBanner'
 
 function getTodayDate() {
   const now = new Date()
@@ -29,8 +29,19 @@ function createInitialRecords(defaultStatus = '') {
 function AttendancePage({ onBack, onHome }) {
   const [date, setDate] = useState(getTodayDate)
   const [time, setTime] = useState(getCurrentTime)
+  const [searchQuery, setSearchQuery] = useState('')
   const [records, setRecords] = useState(() => createInitialRecords(''))
   const [savedSummary, setSavedSummary] = useState(null)
+
+  const filteredStudents = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase()
+    if (!query) return CSE_D_STUDENTS
+    return CSE_D_STUDENTS.filter(
+      (student) =>
+        student.name.toLowerCase().includes(query) ||
+        student.rollNo.toLowerCase().includes(query),
+    )
+  }, [searchQuery])
 
   const counts = useMemo(() => {
     let present = 0
@@ -78,14 +89,10 @@ function AttendancePage({ onBack, onHome }) {
 
       <main className="attendance-main">
         <div className="page-container flex flex-col gap-5">
-          <div className="text-left">
-            <span className="badge uppercase">CSE D Sheet</span>
-            <h1 className="mt-2 text-navy-950">Take Attendance</h1>
-          </div>
-
-          <AttendanceMetaBar
+          <AttendanceSkyBanner
             date={date}
             time={time}
+            searchQuery={searchQuery}
             onDateChange={(value) => {
               setSavedSummary(null)
               setDate(value)
@@ -94,13 +101,14 @@ function AttendancePage({ onBack, onHome }) {
               setSavedSummary(null)
               setTime(value)
             }}
+            onSearchChange={setSearchQuery}
             counts={counts}
             total={CSE_D_STUDENTS.length}
             onMarkAllPresent={handleMarkAllPresent}
           />
 
           <AttendanceSheet
-            students={CSE_D_STUDENTS}
+            students={filteredStudents}
             records={records}
             onSelectStatus={handleSelectStatus}
             onReset={handleReset}

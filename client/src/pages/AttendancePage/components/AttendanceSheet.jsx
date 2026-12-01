@@ -18,14 +18,20 @@ function AttendanceSheet({
       </div>
 
       <div>
-        {students.map((student) => (
-          <AttendanceRow
-            key={student.id}
-            student={student}
-            status={records[student.id]}
-            onSelectStatus={onSelectStatus}
-          />
-        ))}
+        {students.length > 0 ? (
+          students.map((student) => (
+            <AttendanceRow
+              key={student.id}
+              student={student}
+              status={records[student.id]}
+              onSelectStatus={onSelectStatus}
+            />
+          ))
+        ) : (
+          <div className="px-4 py-8 text-center text-sm text-slate-500">
+            No matching students found.
+          </div>
+        )}
       </div>
 
       <div className="attendance-sheet-footer flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

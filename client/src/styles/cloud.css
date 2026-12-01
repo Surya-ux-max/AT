@@ -1,4 +1,4 @@
-/* Cloud-Shaped Hub Layout Styles */
+/* Cloud-Shaped Hub & Sky Banner Styles */
 
 @layer components {
   .cloud-wrapper {
@@ -53,6 +53,110 @@
     .cloud-body {
       border-radius: 72px;
       padding: 3rem 3.5rem 3.25rem;
+    }
+  }
+
+  /* Sky Header Banner with Sun & Clouds (top of attendance sheet) */
+  .sky-banner {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    padding: 1.25rem 1rem 1rem;
+    background: linear-gradient(
+      135deg,
+      var(--navy-950) 0%,
+      var(--navy-800) 58%,
+      var(--navy-700) 100%
+    );
+    color: var(--text-on-dark);
+    box-shadow: var(--theme-shadow-lg);
+  }
+
+  @media (min-width: 640px) {
+    .sky-banner {
+      border-radius: 28px;
+      padding: 1.75rem 1.75rem 1.5rem;
+    }
+  }
+
+  .sky-sun {
+    position: absolute;
+    top: -16px;
+    right: -12px;
+    width: 76px;
+    height: 76px;
+    border-radius: 9999px;
+    background: radial-gradient(
+      circle at 35% 35%,
+      #fffbeb 0%,
+      #fde68a 45%,
+      #f59e0b 100%
+    );
+    box-shadow:
+      0 0 0 12px rgba(253, 230, 138, 0.18),
+      0 0 0 26px rgba(253, 230, 138, 0.08);
+    pointer-events: none;
+  }
+
+  @media (min-width: 640px) {
+    .sky-sun {
+      top: -20px;
+      right: 1.75rem;
+      width: 104px;
+      height: 104px;
+      box-shadow:
+        0 0 0 16px rgba(253, 230, 138, 0.2),
+        0 0 0 34px rgba(253, 230, 138, 0.09);
+    }
+  }
+
+  .sky-cloud-puff {
+    position: relative;
+    display: inline-block;
+    width: 64px;
+    height: 24px;
+    border-radius: 9999px;
+    background-color: rgba(255, 255, 255, 0.2);
+    pointer-events: none;
+  }
+
+  .sky-cloud-puff::before,
+  .sky-cloud-puff::after {
+    content: '';
+    position: absolute;
+    border-radius: 9999px;
+    background-color: inherit;
+  }
+
+  .sky-cloud-puff::before {
+    width: 30px;
+    height: 30px;
+    top: -14px;
+    left: 10px;
+  }
+
+  .sky-cloud-puff::after {
+    width: 22px;
+    height: 22px;
+    top: -9px;
+    right: 10px;
+  }
+
+  .sky-cloud-dock {
+    position: relative;
+    z-index: 1;
+    margin-top: 1.125rem;
+    border-radius: 20px;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    padding: 1rem;
+    box-shadow: var(--theme-shadow-md);
+  }
+
+  @media (min-width: 640px) {
+    .sky-cloud-dock {
+      border-radius: 24px;
+      padding: 1.25rem 1.5rem;
     }
   }
 }
