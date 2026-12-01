@@ -1,0 +1,43 @@
+/* White + Dark Blue Theme Utility Helpers */
+
+@layer utilities {
+  .bg-theme-white {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+  }
+
+  .bg-theme-surface {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+  }
+
+  .bg-theme-dark-blue {
+    background-color: var(--navy-900);
+    color: var(--text-on-dark);
+  }
+
+  .bg-theme-navy-gradient {
+    background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-800) 100%);
+    color: var(--text-on-dark);
+  }
+
+  .text-theme-navy {
+    color: var(--navy-900);
+  }
+
+  .text-theme-cobalt {
+    color: var(--navy-700);
+  }
+
+  .border-theme-navy {
+    border-color: var(--navy-800);
+  }
+
+  .shadow-theme-md {
+    box-shadow: var(--shadow-md);
+  }
+
+  .shadow-theme-lg {
+    box-shadow: var(--shadow-lg);
+  }
+}
