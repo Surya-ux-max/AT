@@ -21,6 +21,14 @@
     color: var(--text-primary);
   }
 
+  #root {
+    width: 100%;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-primary);
+  }
+
   ::selection {
     background-color: var(--navy-800);
     color: var(--text-on-dark);
@@ -72,7 +80,7 @@
     font-family: var(--font-mono);
     font-size: 0.9em;
     padding: 0.15rem 0.45rem;
-    border-radius: var(--radius-sm);
+    border-radius: var(--theme-radius-sm);
     color: var(--navy-900);
     background-color: var(--bg-tint);
     border: 1px solid var(--bg-tint-strong);

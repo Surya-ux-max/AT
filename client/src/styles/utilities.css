@@ -1,43 +1,41 @@
-/* White + Dark Blue Theme Utility Helpers */
+/* White + Dark Blue Tree-Shakeable Tailwind v4 Theme Utilities */
 
-@layer utilities {
-  .bg-theme-white {
-    background-color: var(--bg-primary);
-    color: var(--text-primary);
-  }
+@utility bg-theme-white {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
 
-  .bg-theme-surface {
-    background-color: var(--bg-surface);
-    color: var(--text-primary);
-  }
+@utility bg-theme-surface {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+}
 
-  .bg-theme-dark-blue {
-    background-color: var(--navy-900);
-    color: var(--text-on-dark);
-  }
+@utility bg-theme-dark-blue {
+  background-color: var(--navy-900);
+  color: var(--text-on-dark);
+}
 
-  .bg-theme-navy-gradient {
-    background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-800) 100%);
-    color: var(--text-on-dark);
-  }
+@utility bg-theme-navy-gradient {
+  background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-800) 100%);
+  color: var(--text-on-dark);
+}
 
-  .text-theme-navy {
-    color: var(--navy-900);
-  }
+@utility text-theme-navy {
+  color: var(--navy-900);
+}
 
-  .text-theme-cobalt {
-    color: var(--navy-700);
-  }
+@utility text-theme-cobalt {
+  color: var(--navy-700);
+}
 
-  .border-theme-navy {
-    border-color: var(--navy-800);
-  }
+@utility border-theme-navy {
+  border-color: var(--navy-800);
+}
 
-  .shadow-theme-md {
-    box-shadow: var(--shadow-md);
-  }
+@utility shadow-theme-md {
+  box-shadow: var(--theme-shadow-md);
+}
 
-  .shadow-theme-lg {
-    box-shadow: var(--shadow-lg);
-  }
+@utility shadow-theme-lg {
+  box-shadow: var(--theme-shadow-lg);
 }

@@ -1,37 +1,31 @@
 /* Page Shell & Section Layout Styles */
 
-#root {
-  width: 100%;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  background-color: var(--bg-primary);
-}
+@layer components {
+  .page-container {
+    width: 100%;
+    max-width: 1120px;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+    box-sizing: border-box;
+  }
 
-.page-container {
-  width: 100%;
-  max-width: 1120px;
-  margin-inline: auto;
-  padding-inline: 1.5rem;
-  box-sizing: border-box;
-}
+  .landing-shell {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-primary);
+  }
 
-.landing-shell {
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  background-color: var(--bg-primary);
-}
-
-.landing-main {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4rem 1.5rem;
-  background: radial-gradient(
-    circle at 50% 0%,
-    var(--bg-tint) 0%,
-    var(--bg-primary) 65%
-  );
+  .landing-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 1.5rem;
+    background: radial-gradient(
+      circle at 50% 0%,
+      var(--bg-tint) 0%,
+      var(--bg-primary) 65%
+    );
+  }
 }

@@ -5,10 +5,10 @@ function HeroSection({ onGetStarted }) {
         <span className="badge uppercase">Section CSE D</span>
 
         <h1 className="mt-5 text-navy-950">
-          CSE D <span className="text-navy-700">Attendance Tracker</span>
+          CSE D <span className="text-theme-cobalt">Attendance Tracker</span>
         </h1>
 
-        <p className="mx-auto mt-4 max-w-md text-base sm:text-lg text-slate-600">
+        <p className="mx-auto mt-4 max-w-md text-base sm:text-lg">
           Track daily class attendance quickly and keep student records clear
           and organized.
         </p>
