@@ -146,7 +146,6 @@ function AttendancePage({ onBack, onHome }) {
       <FloatingAttendanceCounter
         isVisible={showFloatingCounter}
         counts={counts}
-        total={CSE_D_STUDENTS.length}
         onScrollTop={handleScrollTop}
       />
 
