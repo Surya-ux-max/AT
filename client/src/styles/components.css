@@ -6,6 +6,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
+    min-height: 44px;
     padding: 0.75rem 1.5rem;
     font-size: 0.9375rem;
     font-weight: 600;
@@ -14,6 +15,8 @@
     border: 1px solid transparent;
     cursor: pointer;
     text-decoration: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
     transition:
       background-color var(--transition-fast),
       border-color var(--transition-fast),
@@ -32,20 +35,10 @@
     box-shadow: var(--theme-shadow-sm);
   }
 
-  .btn-primary:hover {
-    background-color: var(--navy-800);
-    color: var(--text-on-dark);
-    box-shadow: var(--theme-shadow-md);
-  }
-
   .btn-secondary {
     background-color: var(--bg-tint);
     color: var(--navy-900);
     border-color: var(--bg-tint-strong);
-  }
-
-  .btn-secondary:hover {
-    background-color: var(--bg-tint-strong);
   }
 
   .btn-outline {
@@ -54,16 +47,11 @@
     border-color: var(--navy-800);
   }
 
-  .btn-outline:hover {
-    background-color: var(--navy-900);
-    color: var(--text-on-dark);
-  }
-
   .card {
     background-color: var(--bg-elevated);
     border: 1px solid var(--border-subtle);
     border-radius: var(--theme-radius-lg);
-    padding: 1.5rem;
+    padding: 1.25rem;
     box-shadow: var(--theme-shadow-sm);
     transition:
       border-color var(--transition-base),
@@ -71,9 +59,32 @@
       transform var(--transition-base);
   }
 
-  .card:hover {
-    border-color: var(--border-accent);
-    box-shadow: var(--theme-shadow-md);
+  @media (min-width: 640px) {
+    .card {
+      padding: 1.5rem;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover {
+      background-color: var(--navy-800);
+      color: var(--text-on-dark);
+      box-shadow: var(--theme-shadow-md);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-tint-strong);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--navy-900);
+      color: var(--text-on-dark);
+    }
+
+    .card:hover {
+      border-color: var(--border-accent);
+      box-shadow: var(--theme-shadow-md);
+    }
   }
 
   .card-dark {
@@ -81,8 +92,14 @@
     color: var(--text-on-dark);
     border: 1px solid var(--navy-700);
     border-radius: var(--theme-radius-lg);
-    padding: 1.5rem;
+    padding: 1.25rem;
     box-shadow: var(--theme-shadow-lg);
+  }
+
+  @media (min-width: 640px) {
+    .card-dark {
+      padding: 1.5rem;
+    }
   }
 
   .card-dark h1,
@@ -112,8 +129,9 @@
 
   .input {
     width: 100%;
+    min-height: 44px;
     padding: 0.625rem 0.875rem;
-    font-size: 0.9375rem;
+    font-size: 1rem;
     color: var(--text-primary);
     background-color: var(--bg-primary);
     border: 1px solid var(--border-strong);
@@ -139,6 +157,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
     width: 2.25rem;
     height: 2.25rem;
     border-radius: var(--theme-radius-sm);
@@ -160,15 +179,54 @@
     color: var(--text-on-dark-muted);
   }
 
+  .btn-nav-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 40px;
+    padding: 0.375rem 0.875rem;
+    border-radius: var(--theme-radius-sm);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--text-on-dark);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--transition-fast),
+      border-color var(--transition-fast);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn-nav-back:hover {
+      background-color: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+  }
+
   .footer {
     background-color: var(--bg-primary);
     border-top: 1px solid var(--border-subtle);
-    padding-block: 1.25rem;
+    padding-block: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .footer {
+      padding-block: 1.25rem;
+    }
   }
 
   .footer-text {
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     color: var(--text-muted);
     text-align: center;
+  }
+
+  @media (min-width: 640px) {
+    .footer-text {
+      font-size: 0.875rem;
+    }
   }
 }

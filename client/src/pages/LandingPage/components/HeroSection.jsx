@@ -1,23 +1,23 @@
 function HeroSection({ onGetStarted }) {
   return (
     <section className="page-container flex flex-col items-center text-center">
-      <div className="card max-w-2xl w-full px-8 py-12 sm:px-12 sm:py-16">
+      <div className="card w-full max-w-2xl px-5 py-8 sm:px-12 sm:py-16">
         <span className="badge uppercase">Section CSE D</span>
 
-        <h1 className="mt-5 text-navy-950">
+        <h1 className="mt-4 text-navy-950 sm:mt-5">
           CSE D <span className="text-theme-cobalt">Attendance Tracker</span>
         </h1>
 
-        <p className="mx-auto mt-4 max-w-md text-base sm:text-lg">
+        <p className="mx-auto mt-3 max-w-md text-sm sm:mt-4 sm:text-lg">
           Track daily class attendance quickly and keep student records clear
           and organized.
         </p>
 
-        <div className="mt-8 flex justify-center">
+        <div className="mt-6 flex justify-center sm:mt-8">
           <button
             type="button"
             onClick={onGetStarted}
-            className="btn btn-primary"
+            className="btn btn-primary w-full sm:w-auto"
           >
             Get Started
             <svg

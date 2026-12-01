@@ -1,6 +1,6 @@
-import Footer from './components/Footer'
+import Footer from '../../components/layout/Footer'
+import Navbar from '../../components/layout/Navbar'
 import HeroSection from './components/HeroSection'
-import Navbar from './components/Navbar'
 
 function LandingPage({ onGetStarted }) {
   return (
