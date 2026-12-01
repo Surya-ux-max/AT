@@ -1,4 +1,7 @@
+import RunningNumber from './RunningNumber'
+
 function AttendanceSkyBanner({
+  countsRef,
   date,
   time,
   searchQuery,
@@ -24,7 +27,7 @@ function AttendanceSkyBanner({
         </div>
 
         <h1 className="mt-2.5 text-white">Take Attendance</h1>
-        <p className="mt-1 text-xs text-slate-200 sm:text-sm">
+        <p className="mt-1 text-xs text-white/80 sm:text-sm">
           Set the session date and time, then mark Present, Absent, or On-Duty.
         </p>
       </div>
@@ -69,12 +72,23 @@ function AttendanceSkyBanner({
           </label>
         </div>
 
-        <div className="mt-3.5 flex flex-col gap-3 border-t border-slate-200 pt-3 sm:flex-row sm:items-center sm:justify-between">
+        <div
+          ref={countsRef}
+          className="mt-3.5 flex flex-col gap-3 border-t border-ice-200 pt-3 sm:flex-row sm:items-center sm:justify-between"
+        >
           <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-            <span className="badge">Present: {counts.present}</span>
-            <span className="badge">Absent: {counts.absent}</span>
-            <span className="badge">On-Duty: {counts.onDuty}</span>
-            <span className="badge">Unmarked: {unmarked}</span>
+            <span className="badge">
+              Present: <RunningNumber value={counts.present} />
+            </span>
+            <span className="badge">
+              Absent: <RunningNumber value={counts.absent} />
+            </span>
+            <span className="badge">
+              On-Duty: <RunningNumber value={counts.onDuty} />
+            </span>
+            <span className="badge">
+              Unmarked: <RunningNumber value={unmarked} />
+            </span>
           </div>
 
           <button

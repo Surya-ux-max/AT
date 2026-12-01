@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Footer from '../../components/layout/Footer'
 import Navbar from '../../components/layout/Navbar'
 import { ATTENDANCE_STATUS, CSE_D_STUDENTS } from '../../data/students'
 import AttendanceSheet from './components/AttendanceSheet'
 import AttendanceSkyBanner from './components/AttendanceSkyBanner'
+import FloatingAttendanceCounter from './components/FloatingAttendanceCounter'
 
 function getTodayDate() {
   const now = new Date()
@@ -32,6 +33,25 @@ function AttendancePage({ onBack, onHome }) {
   const [searchQuery, setSearchQuery] = useState('')
   const [records, setRecords] = useState(() => createInitialRecords(''))
   const [savedSummary, setSavedSummary] = useState(null)
+  const [showFloatingCounter, setShowFloatingCounter] = useState(false)
+  const countsRef = useRef(null)
+
+  useEffect(() => {
+    const target = countsRef.current
+    if (!target) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const isScrolledPast =
+          !entry.isIntersecting && entry.boundingClientRect.top < 0
+        setShowFloatingCounter(isScrolledPast)
+      },
+      { threshold: 0 },
+    )
+
+    observer.observe(target)
+    return () => observer.disconnect()
+  }, [])
 
   const filteredStudents = useMemo(() => {
     const query = searchQuery.trim().toLowerCase()
@@ -83,6 +103,10 @@ function AttendancePage({ onBack, onHome }) {
     })
   }
 
+  function handleScrollTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   return (
     <div className="landing-shell">
       <Navbar onBack={onBack} backLabel="Cloud Hub" onBrandClick={onHome} />
@@ -90,6 +114,7 @@ function AttendancePage({ onBack, onHome }) {
       <main className="attendance-main">
         <div className="page-container flex flex-col gap-5">
           <AttendanceSkyBanner
+            countsRef={countsRef}
             date={date}
             time={time}
             searchQuery={searchQuery}
@@ -117,6 +142,13 @@ function AttendancePage({ onBack, onHome }) {
           />
         </div>
       </main>
+
+      <FloatingAttendanceCounter
+        isVisible={showFloatingCounter}
+        counts={counts}
+        total={CSE_D_STUDENTS.length}
+        onScrollTop={handleScrollTop}
+      />
 
       <Footer />
     </div>
